@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منبّه الأذان — طريقة الاستخدام</title>
+<meta name="description" content="Adhan Alarm: how to use it, in five short videos · منبّه الأذان: طريقة الاستخدام في خمسة مقاطع قصيرة">
+<style>
+  /* The app's own colours (Ui.java): night green, panel, gold, cream, sage. */
+  :root {
+    --night: #0e261b; --panel: #133224; --line: #2c5640;
+    --gold: #e8c478; --cream: #f5ecd7; --sage: #a9c2b4;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--night); color: var(--cream); }
+  body {
+    margin: 0; font: 17px/1.6 "Segoe UI", Tahoma, "Noto Sans Arabic", "Noto Sans", Roboto, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--gold); }
+  a:focus-visible, button:focus-visible, video:focus-visible {
+    outline: 3px solid #fff; outline-offset: 3px; border-radius: 6px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; }
+
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { margin: 0; font-size: clamp(1.5rem, 4.5vw, 2.1rem); color: var(--gold); line-height: 1.25; }
+  .sub { margin: 4px 0 0; color: var(--sage); }
+  .langs { display: flex; gap: 6px; }
+  .langs button {
+    min-height: 44px; min-width: 44px; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+    font: inherit; font-size: 15px; color: var(--cream); background: var(--panel); border: 1px solid var(--line);
+  }
+  .langs button[aria-pressed="true"] { background: var(--gold); color: var(--night); border-color: var(--gold); font-weight: 600; }
+
+  .get {
+    margin: 22px 0 8px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--panel); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;
+  }
+  .play {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 20px;
+    border-radius: 12px; background: var(--gold); color: var(--night); font-weight: 700; text-decoration: none;
+  }
+  .play svg { width: 22px; height: 22px; flex: none; }
+  .get p { margin: 0; color: var(--sage); font-size: 15px; flex: 1 1 260px; min-width: 0; }
+
+  ol.clips { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 22px;
+             grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .clip { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+          padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .clip.tv { grid-column: 1 / -1; }
+  .clip h2 { margin: 0; font-size: 1.15rem; color: var(--cream); display: flex; gap: 10px; align-items: baseline; }
+  .clip h2 .n { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .clip .len { color: var(--sage); font-size: 14px; font-weight: 400; margin-inline-start: auto; white-space: nowrap; }
+  video { display: block; width: 100%; height: auto; border-radius: 10px; background: #000; }
+  .phone video { aspect-ratio: 540 / 1200; max-height: 72vh; width: auto; max-width: 100%; margin: 0 auto; }
+  .tv video { aspect-ratio: 16 / 9; }
+  video::cue { font-size: 1.05em; background: rgba(0, 0, 0, .72); color: #fff; }
+
+  footer { margin-top: 36px; text-align: center; color: var(--sage); font-size: 15px; }
+  footer p { margin: 6px 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .langs button, .play { transition: background-color .15s, color .15s; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 id="title">منبّه الأذان — طريقة الاستخدام</h1>
+      <p class="sub" id="intro">خمسة مقاطع قصيرة، كل واحد نحو نصف دقيقة.</p>
+    </div>
+    <div class="langs" role="group" aria-label="Language · اللغة · Dil">
+      <button type="button" data-lang="ar" lang="ar">العربية</button>
+      <button type="button" data-lang="tr" lang="tr">Türkçe</button>
+      <button type="button" data-lang="en" lang="en">English</button>
+    </div>
+  </header>
+
+  <section class="get" aria-labelledby="get-h">
+    <h2 id="get-h" hidden>Google Play</h2>
+    <a class="play" href="https://play.google.com/store/apps/details?id=com.basil.adan" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16-9.1c.5-.3.5-.9 0-1.2l-16-9.6C4.5 1.8 4 2.1 4 2.6z"/></svg>
+      <span id="play-label">حمّل التطبيق من Google Play</span>
+    </a>
+    <p id="test-note">التطبيق الآن في مرحلة الاختبار: افتح أولاً <a href="https://play.google.com/apps/testing/com.basil.adan" rel="noopener" id="test-link">رابط الانضمام للمختبرين</a> بنفس حساب Google الذي أرسلته لنا، ثم ثبّته.</p>
+  </section>
+
+  <ol class="clips" id="clips"></ol>
+
+  <footer>
+    <p id="ded">صدقة جارية عن روح المرحوم أحمد خليل</p>
+    <p><a href="../privacy" id="privacy">سياسة الخصوصية</a></p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var T = {
+    ar: { title: "منبّه الأذان — طريقة الاستخدام", intro: "خمسة مقاطع قصيرة، كل واحد نحو نصف دقيقة.",
+          play: "حمّل التطبيق من Google Play",
+          note: 'التطبيق الآن في مرحلة الاختبار: افتح أولاً <a href="https://play.google.com/apps/testing/com.basil.adan" rel="noopener">رابط الانضمام للمختبرين</a> بنفس حساب Google الذي أرسلته لنا، ثم ثبّته.',
+          ded: "صدقة جارية عن روح المرحوم أحمد خليل", privacy: "سياسة الخصوصية", sec: "ث",
+          fallback: "لا يمكن تشغيل الفيديو هنا.", download: "حمّل المقطع",
+          clips: ["البداية", "وقت الأذان", "التذكير وإعدادات كل صلاة", "الأذكار والتسبيح", "على التلفاز"] },
+    tr: { title: "Ezan Hatırlatıcı — Nasıl kullanılır", intro: "Beş kısa video, her biri yaklaşık yarım dakika.",
+          play: "Google Play'den indirin",
+          note: 'Uygulama şu an test aşamasında: önce bize verdiğiniz Google hesabıyla <a href="https://play.google.com/apps/testing/com.basil.adan" rel="noopener">test katılım bağlantısını</a> açın, sonra yükleyin.',
+          ded: "Merhum Ahmed Halil'in ruhu için sadaka-i câriye", privacy: "Gizlilik Politikası", sec: "sn",
+          fallback: "Video burada oynatılamıyor.", download: "Videoyu indir",
+          clips: ["Başlangıç", "Ezan vakti", "Hatırlatma ve her namazın ayarları", "Zikirler ve tesbih", "Televizyonda"] },
+    en: { title: "Adhan Alarm — How to use it", intro: "Five short videos, each about half a minute.",
+          play: "Get it on Google Play",
+          note: 'The app is in testing for now: first open the <a href="https://play.google.com/apps/testing/com.basil.adan" rel="noopener">tester join link</a> with the Google account you gave us, then install it.',
+          ded: "A lasting charity (sadaqah jariyah) for the soul of the late Ahmad Khalil", privacy: "Privacy Policy", sec: "s",
+          fallback: "This video can't play here.", download: "Download the clip",
+          clips: ["Getting started", "At adhan time", "Reminder and per-prayer settings", "Adhkar and tasbih", "On the TV"] }
+  };
+  var CLIPS = [ { n: 1, s: 32 }, { n: 2, s: 27 }, { n: 3, s: 31 }, { n: 4, s: 21 }, { n: 5, s: 29, tv: true } ];
+  var LANGS = ["ar", "tr", "en"];
+  var current = "ar";
+
+  // Captions on, in the page's language only (the voice is Arabic). Browsers may switch on a track
+  // of their own when a video loads, so this runs again then.
+  function captions(v) {
+    var tracks = v.textTracks;
+    for (var k = 0; k < tracks.length; k++) tracks[k].mode = tracks[k].language === current ? "showing" : "disabled";
+  }
+
+  // Build the clip list once; texts are filled in by setLang().
+  var list = document.getElementById("clips");
+  CLIPS.forEach(function (c) {
+    var li = document.createElement("li");
+    li.className = "clip " + (c.tv ? "tv" : "phone");
+    var h = document.createElement("h2");
+    h.id = "clip" + c.n + "-h";
+    h.innerHTML = '<span class="n">' + c.n + '.</span> <span class="name"></span> <span class="len"></span>';
+    var v = document.createElement("video");
+    v.controls = true; v.preload = "none"; v.playsInline = true;
+    v.poster = "clip" + c.n + ".jpg";
+    v.width = c.tv ? 960 : 540; v.height = c.tv ? 540 : 1200;
+    v.setAttribute("aria-labelledby", h.id);
+    var src = document.createElement("source");
+    src.src = "clip" + c.n + ".mp4"; src.type = "video/mp4";
+    v.appendChild(src);
+    LANGS.forEach(function (l) {
+      var t = document.createElement("track");
+      t.kind = "captions"; t.srclang = l; t.src = "clip" + c.n + "." + l + ".vtt";
+      t.label = { ar: "العربية", tr: "Türkçe", en: "English" }[l];
+      v.appendChild(t);
+    });
+    v.addEventListener("loadedmetadata", function () { captions(v); });
+    v.addEventListener("play", function () { captions(v); });
+    var fb = document.createElement("p");
+    fb.className = "fallback";
+    v.appendChild(fb);
+    li.appendChild(h); li.appendChild(v);
+    list.appendChild(li);
+  });
+
+  function pick() {
+    var q = (location.search.match(/[?&]lang=(ar|tr|en)/) || [])[1];
+    if (q) return q;
+    try { var s = localStorage.getItem("guideLang"); if (LANGS.indexOf(s) >= 0) return s; } catch (e) {}
+    var n = (navigator.language || "ar").slice(0, 2).toLowerCase();
+    return LANGS.indexOf(n) >= 0 ? n : "ar";
+  }
+
+  function setLang(l) {
+    var t = T[l];
+    current = l;
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    document.title = t.title;
+    document.getElementById("title").textContent = t.title;
+    document.getElementById("intro").textContent = t.intro;
+    document.getElementById("play-label").textContent = t.play;
+    document.getElementById("test-note").innerHTML = t.note;
+    document.getElementById("ded").textContent = t.ded;
+    document.getElementById("privacy").textContent = t.privacy;
+    document.querySelectorAll(".langs button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === l));
+    });
+    document.querySelectorAll(".clip").forEach(function (li, i) {
+      var c = CLIPS[i];
+      li.querySelector(".name").textContent = t.clips[i];
+      li.querySelector(".len").textContent = c.s + " " + t.sec;
+      li.querySelector(".fallback").innerHTML = t.fallback + ' <a href="clip' + c.n + '.mp4">' + t.download + "</a>";
+      captions(li.querySelector("video"));
+    });
+    try { localStorage.setItem("guideLang", l); } catch (e) {}
+  }
+
+  document.querySelectorAll(".langs button").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.dataset.lang); });
+  });
+  setLang(pick());
+})();
+</script>
+</body>
+</html>

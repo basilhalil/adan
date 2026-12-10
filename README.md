@@ -4,6 +4,8 @@
 
 An Android TV prayer times app: a full-screen prayer board; at adhan time it pauses the video, opens the board and plays the adhan.
 
+- [طريقة الاستخدام بالفيديو · Nasıl kullanılır (video) · How to use it (videos)](guide/)
+- [حمّل التطبيق من Google Play · Google Play'den indirin · Get it on Google Play](https://play.google.com/store/apps/details?id=com.basil.adan)
 - [سياسة الخصوصية · Gizlilik Politikası · Privacy Policy](privacy.md)
 
 صدقة جارية عن روح المرحوم أحمد خليل
