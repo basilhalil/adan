@@ -118,6 +118,28 @@ footer .arcade { margin: 0; } .end { background: var(--night); color: var(--crea
 .end a:not(.get) { color: var(--cream); display: inline-block; padding: 10px; } .end .get { background: var(--gold); color: var(--night); }
 .links { max-width: none; margin: 20px 0; } .ded { color: var(--gold); }
 
+/* the clips */
+.watch { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; margin-top: 12px; padding: 6px 18px; border: 2px solid currentColor; border-radius: 6px; background: none; font-weight: 700; }
+.watch::before { content: ""; border-inline-start: 11px solid currentColor; border-block: 7px solid transparent; }
+.watch:hover { background: #ffffff30; }
+details .watch { margin: 0 18px 18px; }
+.films { background: var(--night); color: var(--cream); }
+#reel { list-style: none; display: flex; gap: 18px; margin: 20px 0 0; padding: 6px 6px 16px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-color: var(--gold) transparent; }
+#reel li { flex: none; width: 150px; scroll-snap-align: start; } #reel li:last-child { width: 420px; max-width: 80vw; }
+#reel button { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: start; line-height: 1.4; }
+#reel img { width: 100%; height: 236px; object-fit: cover; object-position: top; border-radius: 6px; margin-bottom: 8px; }
+#reel button:hover span { text-decoration: underline; text-underline-offset: 5px; }
+#reel span { display: block; font-weight: 600; } #reel small { color: var(--gold); }
+.player { width: min(400px, calc(100vw - 20px)); max-height: calc(100dvh - 20px); padding: 10px 14px; border: 0; border-radius: 10px; background: var(--night); color: var(--cream); overflow: auto; }
+.player.wide { width: min(960px, calc(100vw - 20px)); }
+.player::backdrop { background: #050d09d9; }
+.player .bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.player h2 { font-size: 1.35rem; } #pClose { flex: none; width: 46px; height: 46px; border: 0; background: none; font-size: 1.2rem; }
+.player video { display: block; width: 100%; max-height: calc(100dvh - 160px); aspect-ratio: 540 / 1200; margin: 6px auto; background: #000; border-radius: 6px; }
+.player.wide video { aspect-ratio: 16 / 9; }
+.player video::cue { background: #000000b8; color: #fff; }
+.player button:disabled { opacity: .35; cursor: default; }
+
 /* the misbaha: one bead per discovery */
 .misbaha { position: fixed; inset: auto 0 0; z-index: 5; display: flex; align-items: center; gap: 8px 16px; padding: 7px max(16px, calc(50vw - 580px)) calc(7px + env(safe-area-inset-bottom)); background: var(--night); color: var(--cream); font-size: .95rem; }
 .string { flex: 1; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(var(--gold), var(--gold)) center / 100% 1px no-repeat; }

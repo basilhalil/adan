@@ -9,7 +9,7 @@
 <meta property="og:description" content="دليل تفاعلي: يوم كامل مع التطبيق · An interactive guide: a whole day with the app">
 <meta property="og:image" content="https://basilhalil.github.io/adan/how-to/img/en/t-adhan.webp">
 <meta name="theme-color" content="#0e261b">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip"></a>
@@ -35,6 +35,7 @@
           <h2 id="mTitle"></h2>
           <p id="mBody"></p>
           <p class="path"><span data-t="where"></span> <b id="mPath"></b></p>
+          <button type="button" class="watch" id="mWatch"></button>
         </div>
         <div class="step"><button type="button" id="prev" data-t="prev"></button><button type="button" id="next" data-t="next"></button></div>
         <div class="device" id="device"><img id="mShot" alt="" width="600" height="1231"></div>
@@ -51,6 +52,7 @@
         <button type="button" id="mPocket" aria-pressed="false" data-t="tPocket"></button>
       </div>
       <p class="note" id="tNote"></p>
+      <button type="button" class="watch" id="tWatch"></button>
     </div>
     <div class="beadpad" id="pad">
       <p class="dhikr" lang="ar" dir="rtl" data-t="dhikr"></p>
@@ -64,7 +66,7 @@
   </section>
 
   <section class="tvs" id="tv" aria-labelledby="tvh">
-    <div class="copy"><h2 id="tvh" data-t="tvh"></h2><p data-t="tvp"></p></div>
+    <div class="copy"><h2 id="tvh" data-t="tvh"></h2><p data-t="tvp"></p><button type="button" class="watch" id="tvWatch"></button></div>
     <div class="room">
       <div class="set"><img id="tvShot" alt="" width="1280" height="720" loading="lazy"><p id="tvSay" role="status"></p></div>
       <div class="remote" id="remote" role="group" dir="ltr">
@@ -80,8 +82,13 @@
 
   <section class="setup" id="setup" aria-labelledby="sh">
     <div class="copy"><h2 id="sh" data-t="sh"></h2><p data-t="sp"></p>
-      <a class="get" href="https://play.google.com/store/apps/details?id=com.basil.adan" rel="noopener" data-t="install"></a></div>
+      <a class="get" href="https://play.google.com/store/apps/details?id=com.basil.adan" rel="noopener" data-t="install"></a> <button type="button" class="watch" id="sWatch"></button></div>
     <div><ol id="steps"></ol><p class="alldone" id="stepsDone" role="status"></p></div>
+  </section>
+
+  <section class="films" id="films" aria-labelledby="vh">
+    <div class="copy"><h2 id="vh" data-t="vh"></h2><p data-t="vp"></p></div>
+    <ul id="reel"></ul>
   </section>
 
   <section class="find" id="find" aria-labelledby="fh">
@@ -116,7 +123,13 @@
   <span id="prog" role="status"></span>
   <button type="button" id="discover"></button>
 </div>
-<script src="text.js"></script>
-<script src="app.js"></script>
+<dialog class="player" id="player" aria-labelledby="pTitle">
+  <div class="bar"><h2 id="pTitle"></h2><button type="button" id="pClose">✕</button></div>
+  <video id="film" controls playsinline preload="none"></video>
+  <p id="pErr" role="alert" hidden></p>
+  <div class="bar"><button type="button" class="plain" id="pPrev" data-t="vPrev"></button><button type="button" class="plain" id="pNext" data-t="vNext"></button></div>
+</dialog>
+<script src="text.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

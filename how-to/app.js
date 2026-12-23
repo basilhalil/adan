@@ -31,6 +31,54 @@
     else { if (id === "pocket") mode(true); $(id === "pocket" ? "tasbih" : id).scrollIntoView(); }
   });
 
+  /* The clips live in ../guide/. A film is [clip number, second it starts at]; the lists follow the order of the texts. */
+  var CLIPS = "../guide/clip", V = "?v=3.12.0-2", LONG = [32, 39, 41, 24, 37, 32, 30, 30, 22, 35, 40];
+  var FILM = {
+    moments: [[2, 0], [7, 9], [3, 19], [3, 0], [8, 9], [11, 29], [5, 0], [6, 0]],
+    want: [[3, 11], [1, 24], [1, 16], [4, 8], [9, 0], [5, 10], [6, 24], [6, 18], [5, 27], [7, 18], [8, 20], [2, 30], 0, [10, 11], [10, 28]],
+    fix: [0, [3, 30], 0, 0, [4, 15], 0, 0]
+  };
+  var clip = 1, film = $("film"), player = $("player");
+  function watchBtn(b, f, what) {
+    b.className = "watch"; b.type = "button"; b.textContent = t.watch;
+    b.setAttribute("aria-label", t.watch + ": " + what); b.onclick = function () { play(f[0], f[1]); };
+    return b;
+  }
+  function captions() { // the page's language only; browsers may switch on one of their own
+    Array.prototype.forEach.call(film.textTracks, function (k) { k.mode = k.language === lang ? "showing" : "disabled"; });
+  }
+  function play(n, from) {
+    clip = n; film.textContent = ""; $("pErr").hidden = true; film.hidden = false;
+    player.classList.toggle("wide", n === LONG.length);
+    $("pTitle").textContent = t.clips[n - 1]; film.poster = CLIPS + n + ".jpg" + V; film.src = CLIPS + n + ".mp4" + V;
+    LANGS.forEach(function (l) {
+      var k = document.createElement("track"); k.kind = "captions"; k.srclang = l; k.label = { ar: "العربية", tr: "Türkçe", en: "English" }[l];
+      k.src = CLIPS + n + "." + l + ".vtt" + V; film.appendChild(k);
+    });
+    $("pPrev").disabled = n === 1; $("pNext").disabled = n === LONG.length;
+    film.onloadedmetadata = function () { captions(); if (from) film.currentTime = from; };
+    if (!player.open) player.showModal();
+    var p = film.play(); if (p) p.catch(function () {}); // refused autoplay: the controls are there
+    captions();
+  }
+  film.addEventListener("play", captions);
+  film.addEventListener("error", function () { if (!player.open) return; $("pErr").textContent = t.vErr; $("pErr").hidden = false; });
+  player.addEventListener("close", function () { film.pause(); });
+  player.addEventListener("click", function (e) { if (e.target === player) player.close(); }); // the dark area around it
+  $("pClose").addEventListener("click", function () { player.close(); });
+  $("pPrev").addEventListener("click", function () { play(clip - 1, 0); });
+  $("pNext").addEventListener("click", function () { play(clip + 1, 0); });
+  function reel() {
+    var ul = $("reel"); ul.textContent = "";
+    t.clips.forEach(function (name, i) {
+      var li = document.createElement("li"), b = document.createElement("button"), im = document.createElement("img"), s = document.createElement("span"), d = document.createElement("small");
+      b.type = "button"; im.alt = ""; im.loading = "lazy"; im.width = i === 10 ? 960 : 540; im.height = i === 10 ? 540 : 1200; im.src = CLIPS + (i + 1) + ".jpg" + V;
+      s.textContent = name; d.textContent = LONG[i] + " " + t.sec;
+      b.appendChild(im); b.appendChild(s); b.appendChild(d); b.addEventListener("click", function () { play(i + 1, 0); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }
+
   /* The day */
   function place(f) { // f = 0..1 through the day; the sun rises where reading starts
     var x = 11 + 78 * f;
@@ -49,6 +97,7 @@
       b.setAttribute("aria-pressed", String(k === m));
       if (k === m) { var h = $("hours"), a = b.getBoundingClientRect(), c = h.getBoundingClientRect(); h.scrollLeft += a.left + a.width / 2 - c.left - c.width / 2; }
     });
+    watchBtn($("mWatch"), FILM.moments[m], d[2]);
     place(m / 7); found("m" + m);
     if (m < 7) new Image().src = img(SHOTS[m + 1]);
   }
@@ -133,13 +182,15 @@
   /* Answers. A search looks through both lists. */
   function norm(s) { return s.toLocaleLowerCase(lang).normalize("NFD").replace(/[\u0300-\u036f\u064b-\u0652]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ı/g, "i"); }
   function answers() {
-    var q = norm($("q").value.trim()), src = q ? t.want.concat(t.fix) : t[kind], box = $("answers"); box.textContent = "";
+    var q = norm($("q").value.trim()), src = q ? t.want.concat(t.fix) : t[kind], films = q ? FILM.want.concat(FILM.fix) : FILM[kind], box = $("answers"); box.textContent = "";
     var hits = src.filter(function (a) { return !q || q.split(/\s+/).every(function (w) { return norm(a[0] + " " + a[1]).indexOf(w) >= 0; }); });
     hits.forEach(function (a) {
       var d = document.createElement("details"), s = document.createElement("summary"), p = document.createElement("p");
       s.textContent = a[0]; p.textContent = a[1];
       if (a[2]) { var sm = document.createElement("small"); sm.textContent = "(" + t.phone + ")"; s.appendChild(sm); }
-      d.appendChild(s); d.appendChild(p); box.appendChild(d); if (q && hits.length < 4) d.open = true;
+      d.appendChild(s); d.appendChild(p);
+      var f = films[src.indexOf(a)]; if (f) d.appendChild(watchBtn(document.createElement("button"), f, a[0]));
+      box.appendChild(d); if (q && hits.length < 4) d.open = true;
     });
     $("fState").textContent = q ? (hits.length ? t.found + ": " + hits.length : t.none) : "";
     $("fClear").hidden = !q;
@@ -161,6 +212,8 @@
     $("remote").setAttribute("aria-label", t.remote);
     ["up", "down", "left", "right"].forEach(function (k) { $("remote").querySelector("[data-k=" + k + "]").setAttribute("aria-label", t[k]); });
     $("remote").querySelector("[data-k=back]").textContent = t.back;
+    watchBtn($("tWatch"), [8, 0], t.clips[7]); watchBtn($("tvWatch"), [11, 0], t.clips[10]); watchBtn($("sWatch"), [1, 0], t.clips[0]);
+    $("pClose").setAttribute("aria-label", t.close); reel();
     moment(m); mode(pocket); show(); steps(); answers();
   }
   document.querySelectorAll(".langs button").forEach(function (b) { b.addEventListener("click", function () { store.set("guideLang", b.dataset.lang); setLang(b.dataset.lang); }); });
