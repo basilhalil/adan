@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منبّه الأذان — طريقة الاستخدام</title>
-<meta name="description" content="Adhan Alarm: how to use it, in ten short videos · منبّه الأذان: طريقة الاستخدام في عشرة مقاطع قصيرة">
+<meta name="description" content="Adhan Alarm: how to use it, in eleven short videos · منبّه الأذان: طريقة الاستخدام في أحد عشر مقطعًا قصيرًا">
 <style>
   /* The app's own colours (Ui.java): night green, panel, gold, cream, sage. */
   :root {
@@ -70,7 +70,7 @@
   <header>
     <div>
       <h1 id="title">منبّه الأذان — طريقة الاستخدام</h1>
-      <p class="sub" id="intro">عشرة مقاطع قصيرة، كل واحد نحو نصف دقيقة.</p>
+      <p class="sub" id="intro">أحد عشر مقطعًا قصيرًا، كل واحد نحو نصف دقيقة.</p>
     </div>
     <div class="langs" role="group" aria-label="Language · اللغة · Dil">
       <button type="button" data-lang="ar" lang="ar">العربية</button>
@@ -99,27 +99,27 @@
 <script>
 (function () {
   var T = {
-    ar: { title: "منبّه الأذان — طريقة الاستخدام", intro: "عشرة مقاطع قصيرة، كل واحد نحو نصف دقيقة.",
+    ar: { title: "منبّه الأذان — طريقة الاستخدام", intro: "أحد عشر مقطعًا قصيرًا، كل واحد نحو نصف دقيقة.",
           play: "حمّل التطبيق من Google Play",
           note: 'مجاني، للهاتف والتلفاز. وللتعرّف على كل الميزات جرّب <a href="../how-to/?lang=ar">الدليل التفاعلي</a>.',
           ded: "صدقة جارية عن روح المرحوم أحمد خليل", privacy: "سياسة الخصوصية", sec: "ث",
           fallback: "لا يمكن تشغيل الفيديو هنا.", download: "حمّل المقطع",
-          clips: ["البداية", "وقت الأذان", "التذكير والصامت", "الوقت المتبقي في الإشعارات", "قراءة القرآن", "الاستماع والتفسير", "الأذكار ووردي", "المسبحة ووضع الجيب", "رمضان", "على التلفاز"] },
-    tr: { title: "Ezan Hatırlatıcı — Nasıl kullanılır", intro: "On kısa video, her biri yaklaşık yarım dakika.",
+          clips: ["البداية", "وقت الأذان", "التذكير والصامت", "الوقت المتبقي في الإشعارات", "قراءة القرآن", "الاستماع والتفسير", "الأذكار ووردي", "المسبحة ووضع الجيب", "رمضان", "ميزات صغيرة مفيدة", "على التلفاز"] },
+    tr: { title: "Ezan Hatırlatıcı — Nasıl kullanılır", intro: "On bir kısa video, her biri yaklaşık yarım dakika.",
           play: "Google Play'den indirin",
           note: 'Ücretsiz, telefon ve televizyon için. Tüm özellikleri tanımak için <a href="../how-to/?lang=tr">etkileşimli rehberi</a> deneyin.',
           ded: "Merhum Ahmed Halil'in ruhu için sadaka-i câriye", privacy: "Gizlilik Politikası", sec: "sn",
           fallback: "Video burada oynatılamıyor.", download: "Videoyu indir",
-          clips: ["Başlangıç", "Ezan vakti", "Hatırlatma ve sessiz mod", "Bildirimlerde kalan süre", "Kur'ân okumak", "Dinleme ve tefsir", "Zikirler ve Virdim", "Tesbih ve cep modu", "Ramazan", "Televizyonda"] },
-    en: { title: "Adhan Alarm — How to use it", intro: "Ten short videos, each about half a minute.",
+          clips: ["Başlangıç", "Ezan vakti", "Hatırlatma ve sessiz mod", "Bildirimlerde kalan süre", "Kur'ân okumak", "Dinleme ve tefsir", "Zikirler ve Virdim", "Tesbih ve cep modu", "Ramazan", "Küçük ama faydalı", "Televizyonda"] },
+    en: { title: "Adhan Alarm — How to use it", intro: "Eleven short videos, each about half a minute.",
           play: "Get it on Google Play",
           note: 'Free, for phone and TV. To discover every feature, try the <a href="../how-to/?lang=en">interactive guide</a>.',
           ded: "A lasting charity (sadaqah jariyah) for the soul of the late Ahmad Khalil", privacy: "Privacy Policy", sec: "s",
           fallback: "This video can't play here.", download: "Download the clip",
-          clips: ["Getting started", "At adhan time", "Reminders and quiet mode", "Time left in notifications", "Reading the Quran", "Listening and tafsir", "Adhkar and My wird", "Tasbih and pocket mode", "Ramadan", "On the TV"] }
+          clips: ["Getting started", "At adhan time", "Reminders and quiet mode", "Time left in notifications", "Reading the Quran", "Listening and tafsir", "Adhkar and My wird", "Tasbih and pocket mode", "Ramadan", "Small but handy", "On the TV"] }
   };
-  var CLIPS = [ { n: 1, s: 32 }, { n: 2, s: 39 }, { n: 3, s: 41 }, { n: 4, s: 24 }, { n: 5, s: 37 }, { n: 6, s: 32 }, { n: 7, s: 30 }, { n: 8, s: 30 }, { n: 9, s: 22 }, { n: 10, s: 40, tv: true } ];
-  var V = "?v=3.12.0";   // the app version the clips show; change it with new clips, so no old copy is served
+  var CLIPS = [ { n: 1, s: 32 }, { n: 2, s: 39 }, { n: 3, s: 41 }, { n: 4, s: 24 }, { n: 5, s: 37 }, { n: 6, s: 32 }, { n: 7, s: 30 }, { n: 8, s: 30 }, { n: 9, s: 22 }, { n: 10, s: 35 }, { n: 11, s: 40, tv: true } ];
+  var V = "?v=3.12.0-2";   // the app version the clips show; change it with new clips, so no old copy is served
   var LANGS = ["ar", "tr", "en"];
   var current = "ar";
 
