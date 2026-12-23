@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيف تستعمل منبّه الأذان · How to use Adhan Alarm</title>
+<meta name="description" content="اسحب الشمس من الفجر إلى الليل وتعرّف على ميزات منبّه الأذان · Drag the sun from Fajr to night and discover what Adhan Alarm does">
+<meta property="og:title" content="منبّه الأذان · Adhan Alarm · Ezan Hatırlatıcı">
+<meta property="og:description" content="دليل تفاعلي: يوم كامل مع التطبيق · An interactive guide: a whole day with the app">
+<meta property="og:image" content="https://basilhalil.github.io/adan/how-to/img/en/t-adhan.webp">
+<meta name="theme-color" content="#0e261b">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip"></a>
+<header class="top">
+  <strong data-t="app"></strong>
+  <div class="langs" role="group" aria-label="Language · اللغة · Dil">
+    <button type="button" data-lang="ar" lang="ar" aria-label="العربية">ع</button>
+    <button type="button" data-lang="tr" lang="tr" aria-label="Türkçe">TR</button>
+    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+  </div>
+</header>
+<noscript><p class="nojs">هذه الصفحة تحتاج إلى JavaScript. <a href="../guide/">شاهد الشرح بالفيديو</a> · This page needs JavaScript. <a href="../guide/">Watch the videos</a></p></noscript>
+
+<main id="main">
+  <section class="day" id="day" data-m="0" aria-labelledby="h1">
+    <div class="sky" id="sky" aria-hidden="true"><div class="stars"></div><div class="orb" id="orb"></div></div>
+    <div class="inner">
+      <div class="head"><h1 id="h1" data-t="h1"></h1><p data-t="lead"></p></div>
+      <div class="hours" id="hours" role="group"></div>
+      <div class="scene">
+        <div class="say" aria-live="polite">
+          <p class="clock"><bdi id="mTime"></bdi></p>
+          <h2 id="mTitle"></h2>
+          <p id="mBody"></p>
+          <p class="path"><span data-t="where"></span> <b id="mPath"></b></p>
+        </div>
+        <div class="step"><button type="button" id="prev" data-t="prev"></button><button type="button" id="next" data-t="next"></button></div>
+        <div class="device" id="device"><img id="mShot" alt="" width="600" height="1231"></div>
+      </div>
+    </div>
+    <div class="arcade" aria-hidden="true"></div>
+  </section>
+
+  <section class="try band" id="tasbih" aria-labelledby="th">
+    <div class="copy">
+      <h2 id="th" data-t="th"></h2><p data-t="tp"></p>
+      <div class="switch" role="group" aria-labelledby="th">
+        <button type="button" id="mNormal" aria-pressed="true" data-t="tNormal"></button>
+        <button type="button" id="mPocket" aria-pressed="false" data-t="tPocket"></button>
+      </div>
+      <p class="note" id="tNote"></p>
+    </div>
+    <div class="beadpad" id="pad">
+      <p class="dhikr" lang="ar" dir="rtl" data-t="dhikr"></p>
+      <button type="button" class="ring" id="ring">
+        <svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="100"/><circle id="arc" cx="110" cy="110" r="100" pathLength="33"/></svg>
+        <span id="num">0</span><small dir="ltr">/ 33</small>
+      </button>
+      <p id="tHint" role="status"></p>
+      <button type="button" class="plain" id="reset" data-t="reset"></button>
+    </div>
+  </section>
+
+  <section class="tvs" id="tv" aria-labelledby="tvh">
+    <div class="copy"><h2 id="tvh" data-t="tvh"></h2><p data-t="tvp"></p></div>
+    <div class="room">
+      <div class="set"><img id="tvShot" alt="" width="1280" height="720" loading="lazy"><p id="tvSay" role="status"></p></div>
+      <div class="remote" id="remote" role="group" dir="ltr">
+        <button type="button" data-k="up" class="u">▲</button>
+        <button type="button" data-k="left" class="l">◀</button>
+        <button type="button" data-k="ok" class="o" aria-label="OK">OK</button>
+        <button type="button" data-k="right" class="r">▶</button>
+        <button type="button" data-k="down" class="d">▼</button>
+        <button type="button" data-k="back" class="b"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="setup" id="setup" aria-labelledby="sh">
+    <div class="copy"><h2 id="sh" data-t="sh"></h2><p data-t="sp"></p>
+      <a class="get" href="https://play.google.com/store/apps/details?id=com.basil.adan" rel="noopener" data-t="install"></a></div>
+    <div><ol id="steps"></ol><p class="alldone" id="stepsDone" role="status"></p></div>
+  </section>
+
+  <section class="find" id="find" aria-labelledby="fh">
+    <h2 id="fh" data-t="fh"></h2>
+    <form id="ff" role="search">
+      <label for="q" data-t="fl"></label>
+      <input id="q" type="search" name="q" autocomplete="off">
+      <div class="switch" role="group" aria-labelledby="fh">
+        <button type="button" id="fWant" aria-pressed="true" data-t="fWant"></button>
+        <button type="button" id="fFix" aria-pressed="false" data-t="fFix"></button>
+      </div>
+    </form>
+    <p id="fState" role="status"></p>
+    <button type="button" class="plain" id="fClear" data-t="clear" hidden></button>
+    <div id="answers"></div>
+    <p class="rely" data-t="rely"></p>
+  </section>
+</main>
+
+<footer>
+  <div class="arcade" aria-hidden="true"></div>
+  <div class="end">
+    <h2 data-t="eh"></h2><p data-t="ep"></p>
+    <p class="links"><a class="get" href="https://play.google.com/store/apps/details?id=com.basil.adan" rel="noopener" data-t="install"></a>
+    <a href="../guide/" id="videos" data-t="videos"></a> <a href="../privacy" data-t="privacy"></a></p>
+    <p class="ded" data-t="ded"></p>
+  </div>
+</footer>
+
+<div class="misbaha" id="misbaha">
+  <div class="string" id="string" aria-hidden="true"></div>
+  <span id="prog" role="status"></span>
+  <button type="button" id="discover"></button>
+</div>
+<script src="text.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
