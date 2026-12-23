@@ -85,7 +85,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16-9.1c.5-.3.5-.9 0-1.2l-16-9.6C4.5 1.8 4 2.1 4 2.6z"/></svg>
       <span id="play-label">حمّل التطبيق من Google Play</span>
     </a>
-    <p id="test-note">التطبيق الآن في مرحلة الاختبار: افتح أولاً <a href="https://play.google.com/apps/testing/com.basil.adan" rel="noopener" id="test-link">رابط الانضمام للمختبرين</a> بنفس حساب Google الذي أرسلته لنا، ثم ثبّته.</p>
+    <p id="app-note">مجاني، للهاتف والتلفاز. وللتعرّف على كل الميزات جرّب <a href="../how-to/?lang=ar">الدليل التفاعلي</a>.</p>
   </section>
 
   <ol class="clips" id="clips"></ol>
@@ -101,19 +101,19 @@
   var T = {
     ar: { title: "منبّه الأذان — طريقة الاستخدام", intro: "خمسة مقاطع قصيرة، كل واحد نحو نصف دقيقة.",
           play: "حمّل التطبيق من Google Play",
-          note: 'التطبيق الآن في مرحلة الاختبار: افتح أولاً <a href="https://play.google.com/apps/testing/com.basil.adan" rel="noopener">رابط الانضمام للمختبرين</a> بنفس حساب Google الذي أرسلته لنا، ثم ثبّته.',
+          note: 'مجاني، للهاتف والتلفاز. وللتعرّف على كل الميزات جرّب <a href="../how-to/?lang=ar">الدليل التفاعلي</a>.',
           ded: "صدقة جارية عن روح المرحوم أحمد خليل", privacy: "سياسة الخصوصية", sec: "ث",
           fallback: "لا يمكن تشغيل الفيديو هنا.", download: "حمّل المقطع",
           clips: ["البداية", "وقت الأذان", "التذكير وإعدادات كل صلاة", "الأذكار والتسبيح", "على التلفاز"] },
     tr: { title: "Ezan Hatırlatıcı — Nasıl kullanılır", intro: "Beş kısa video, her biri yaklaşık yarım dakika.",
           play: "Google Play'den indirin",
-          note: 'Uygulama şu an test aşamasında: önce bize verdiğiniz Google hesabıyla <a href="https://play.google.com/apps/testing/com.basil.adan" rel="noopener">test katılım bağlantısını</a> açın, sonra yükleyin.',
+          note: 'Ücretsiz, telefon ve televizyon için. Tüm özellikleri tanımak için <a href="../how-to/?lang=tr">etkileşimli rehberi</a> deneyin.',
           ded: "Merhum Ahmed Halil'in ruhu için sadaka-i câriye", privacy: "Gizlilik Politikası", sec: "sn",
           fallback: "Video burada oynatılamıyor.", download: "Videoyu indir",
           clips: ["Başlangıç", "Ezan vakti", "Hatırlatma ve her namazın ayarları", "Zikirler ve tesbih", "Televizyonda"] },
     en: { title: "Adhan Alarm — How to use it", intro: "Five short videos, each about half a minute.",
           play: "Get it on Google Play",
-          note: 'The app is in testing for now: first open the <a href="https://play.google.com/apps/testing/com.basil.adan" rel="noopener">tester join link</a> with the Google account you gave us, then install it.',
+          note: 'Free, for phone and TV. To discover every feature, try the <a href="../how-to/?lang=en">interactive guide</a>.',
           ded: "A lasting charity (sadaqah jariyah) for the soul of the late Ahmad Khalil", privacy: "Privacy Policy", sec: "s",
           fallback: "This video can't play here.", download: "Download the clip",
           clips: ["Getting started", "At adhan time", "Reminder and per-prayer settings", "Adhkar and tasbih", "On the TV"] }
@@ -177,7 +177,7 @@
     document.getElementById("title").textContent = t.title;
     document.getElementById("intro").textContent = t.intro;
     document.getElementById("play-label").textContent = t.play;
-    document.getElementById("test-note").innerHTML = t.note;
+    document.getElementById("app-note").innerHTML = t.note;
     document.getElementById("ded").textContent = t.ded;
     document.getElementById("privacy").textContent = t.privacy;
     document.querySelectorAll(".langs button").forEach(function (b) {
