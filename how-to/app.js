@@ -26,7 +26,7 @@
   ALL.forEach(function () { $("string").appendChild(document.createElement("i")); });
   $("discover").addEventListener("click", function () {
     var id = ALL.filter(function (x) { return seen.indexOf(x) < 0; })[0];
-    if (!id) { location.href = "https://play.google.com/store/apps/details?id=com.basil.adan"; return; }
+    if (!id) { location.href = "../get/?lang=" + lang; return; }
     if (id[0] === "m") { moment(+id[1]); $("day").scrollIntoView(); }
     else { if (id === "pocket") mode(true); $(id === "pocket" ? "tasbih" : id).scrollIntoView(); }
   });
@@ -207,6 +207,7 @@
     document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = t[e.dataset.t]; });
     document.querySelectorAll(".langs button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === l)); });
     $("videos").href = "../guide/?lang=" + l;
+    document.querySelectorAll("a.get").forEach(function (a) { a.href = "../get/?lang=" + l; });
     var hs = $("hours"); hs.textContent = ""; hs.setAttribute("aria-label", t.sun);
     t.moments.forEach(function (d, i) { var b = document.createElement("button"); b.type = "button"; b.textContent = d[0]; b.addEventListener("click", function () { moment(i); }); hs.appendChild(b); });
     $("remote").setAttribute("aria-label", t.remote);

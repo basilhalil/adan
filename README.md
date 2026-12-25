@@ -8,6 +8,7 @@ An Android TV prayer times app: a full-screen prayer board; at adhan time it pau
 
 - [طريقة الاستخدام بالفيديو · Nasıl kullanılır (video) · How to use it (videos)](guide/)
 - [حمّل التطبيق من Google Play · Google Play'den indirin · Get it on Google Play](https://play.google.com/store/apps/details?id=com.basil.adan)
+- [تنزيل مباشر دون Google Play · Google Play olmadan indirin · Download without Google Play](https://basilhalil.github.io/adan/get/)
 - [سياسة الخصوصية · Gizlilik Politikası · Privacy Policy](privacy.md)
 
 صدقة جارية عن روح المرحوم أحمد خليل
