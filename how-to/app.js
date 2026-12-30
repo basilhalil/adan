@@ -8,7 +8,7 @@
   };
   function list(k) { try { var v = JSON.parse(store.get(k)); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   var lang, t, m = 0, count = 0, pocket = false, hit = false, tv = "homeQ", kind = "want";
-  function img(n) { return "img/" + lang + "/" + n + ".webp?v=4"; }
+  function img(n) { return "img/" + lang + "/" + n + ".webp?v=5"; }
 
   /* Discoveries: the eight hours, the tasbih, pocket mode, the TV and the setup. */
   var ALL = ["m0", "m1", "m2", "m3", "m4", "m5", "m6", "m7", "tasbih", "pocket", "tv", "setup"];
