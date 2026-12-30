@@ -4,7 +4,7 @@ title: Privacy Policy · سياسة الخصوصية
 
 # سياسة الخصوصية · Gizlilik Politikası · Privacy Policy
 
-**منبّه الأذان (Adan)** · للهاتف والتلفاز · آخر تحديث: 29 كانون الأول 2026
+**منبّه الأذان (Adan)** · للهاتف والتلفاز · آخر تحديث: 30 كانون الأول 2026
 
 ## العربية
 
@@ -15,7 +15,8 @@ title: Privacy Policy · سياسة الخصوصية
 **ما يُرسَل عبر الإنترنت:**
 - **مواقيت الصلاة:** يُرسل التطبيق رقم المنطقة التي اخترتها إلى خدمة المواقيت ezanvakti.emushaf.net (مواقيت رئاسة الشؤون الدينية التركية)، وإن لم تستجب يُرسل اسم المدينة والدولة إلى api.aladhan.com.
 - **التحقق من التحديثات:** يقرأ التطبيق ملفاً صغيراً من basilhalil.github.io فيه رقم آخر إصدار فقط.
-- **القرآن (عندما تطلبه أنت):** تُنزَّل التلاوة من everyayah.com، وصفحات مصحف التجويد من static-cdn.tarteel.ai، وبعض التفاسير من api.quran.com وcdn.jsdelivr.net. يُطلب رقم السورة أو الآية أو الصفحة فقط.
+- **القرآن (عندما تطلبه أنت):** تُنزَّل التلاوة من everyayah.com، وصفحات المصحف (المطبوعة والملوّنة بالتجويد) من static-cdn.tarteel.ai، وبعض التفاسير من api.quran.com وcdn.jsdelivr.net. يُطلب رقم السورة أو الآية أو الصفحة فقط.
+- **خطبة الجمعة (لمن مدينته في تركيا):** يُقرأ نص الخطبة من موقع رئاسة الشؤون الدينية التركية dinhizmetleri.diyanet.gov.tr. لا يُرسَل إليه شيء عنك.
 
 كأي اتصال بالإنترنت، ترى هذه الخدمات عنوان الشبكة (IP) لجهازك.
 
@@ -44,7 +45,8 @@ title: Privacy Policy · سياسة الخصوصية
 **İnternet üzerinden gönderilenler:**
 - **Namaz vakitleri:** Seçtiğiniz ilçenin numarası ezanvakti.emushaf.net'e (Diyanet vakitleri), yanıt alınamazsa şehir ve ülke adı api.aladhan.com'a gönderilir.
 - **Güncelleme kontrolü:** Uygulama basilhalil.github.io'dan yalnızca son sürüm numarasını içeren küçük bir dosya okur.
-- **Kur'ân (siz istediğinizde):** Tilavet everyayah.com'dan, tecvidli mushaf sayfaları static-cdn.tarteel.ai'den, bazı tefsirler api.quran.com ve cdn.jsdelivr.net'ten indirilir. Yalnızca sure, âyet veya sayfa numarası istenir.
+- **Kur'ân (siz istediğinizde):** Tilavet everyayah.com'dan, mushaf sayfaları (basılı hâliyle ve renkli tecvidli) static-cdn.tarteel.ai'den, bazı tefsirler api.quran.com ve cdn.jsdelivr.net'ten indirilir. Yalnızca sure, âyet veya sayfa numarası istenir.
+- **Cuma hutbesi (şehri Türkiye'de olanlar için):** Hutbe metni Diyanet'in dinhizmetleri.diyanet.gov.tr sitesinden okunur. Siteye hakkınızda hiçbir şey gönderilmez.
 
 Her internet bağlantısında olduğu gibi bu hizmetler cihazınızın IP adresini görür.
 
@@ -73,7 +75,8 @@ Başka hiçbir şey gönderilmez ve hakkınızda hiçbir bilgi saklanmaz.
 **Sent over the internet:**
 - **Prayer times:** the number of the district you chose goes to ezanvakti.emushaf.net (Diyanet times); if that fails, the city and country name go to api.aladhan.com.
 - **Update check:** the app reads a small file from basilhalil.github.io that holds only the latest version number.
-- **Quran (when you ask for it):** recitation is downloaded from everyayah.com, tajweed mushaf pages from static-cdn.tarteel.ai, and some tafsirs from api.quran.com and cdn.jsdelivr.net. Only the surah, verse or page number is requested.
+- **Quran (when you ask for it):** recitation is downloaded from everyayah.com, mushaf pages (as printed, and with coloured tajweed) from static-cdn.tarteel.ai, and some tafsirs from api.quran.com and cdn.jsdelivr.net. Only the surah, verse or page number is requested.
+- **Friday sermon (for cities in Türkiye):** the text is read from the Turkish Diyanet's site, dinhizmetleri.diyanet.gov.tr. Nothing about you is sent to it.
 
 As with any internet connection, these services see your device's IP address.
 
