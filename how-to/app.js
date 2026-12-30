@@ -8,7 +8,7 @@
   };
   function list(k) { try { var v = JSON.parse(store.get(k)); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   var lang, t, m = 0, count = 0, pocket = false, hit = false, tv = "homeQ", kind = "want";
-  function img(n) { return "img/" + lang + "/" + n + ".webp"; }
+  function img(n) { return "img/" + lang + "/" + n + ".webp?v=4"; }
 
   /* Discoveries: the eight hours, the tasbih, pocket mode, the TV and the setup. */
   var ALL = ["m0", "m1", "m2", "m3", "m4", "m5", "m6", "m7", "tasbih", "pocket", "tv", "setup"];
@@ -32,10 +32,10 @@
   });
 
   /* The clips live in ../guide/. A film is [clip number, second it starts at]; the lists follow the order of the texts. */
-  var CLIPS = "../guide/clip", V = "?v=3.12.0-2", LONG = [32, 39, 41, 24, 37, 32, 30, 30, 22, 35, 40];
+  var CLIPS = "../guide/clip", V = "?v=4.0.0", LONG = [46, 39, 41, 27, 48, 42, 34, 30, 25, 36, 40, 32, 28, 33];
   var FILM = {
-    moments: [[2, 0], [7, 9], [3, 19], [3, 0], [8, 9], [11, 29], [5, 0], [6, 0]],
-    want: [[3, 11], [1, 24], [1, 16], [4, 8], [9, 0], [5, 10], [6, 24], [6, 18], [5, 27], [7, 18], [8, 20], [2, 30], 0, [10, 11], [10, 28]],
+    moments: [[2, 0], [7, 13], [3, 20], [3, 0], [8, 9], [11, 29], [5, 0], [6, 0]],
+    want: [[3, 11], [1, 30], [1, 21], [4, 8], [9, 0], [5, 10], [6, 26], [6, 19], [5, 26], [7, 22], [8, 20], [2, 30], 0, [10, 11], [10, 28], [1, 37], [12, 0], [14, 0], [14, 21], [13, 0], [13, 17], [5, 37], [6, 34]],
     fix: [0, [3, 30], 0, 0, [4, 15], 0, 0]
   };
   var clip = 1, film = $("film"), player = $("player");
@@ -49,7 +49,7 @@
   }
   function play(n, from) {
     clip = n; film.textContent = ""; $("pErr").hidden = true; film.hidden = false;
-    player.classList.toggle("wide", n === LONG.length);
+    player.classList.toggle("wide", n === 11);
     $("pTitle").textContent = t.clips[n - 1]; film.poster = CLIPS + n + ".jpg" + V; film.src = CLIPS + n + ".mp4" + V;
     LANGS.forEach(function (l) {
       var k = document.createElement("track"); k.kind = "captions"; k.srclang = l; k.label = { ar: "العربية", tr: "Türkçe", en: "English" }[l];
