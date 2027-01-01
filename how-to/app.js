@@ -8,7 +8,7 @@
   };
   function list(k) { try { var v = JSON.parse(store.get(k)); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   var lang, t, m = 0, count = 0, pocket = false, hit = false, tv = "homeQ", kind = "want";
-  function img(n) { return "img/" + lang + "/" + n + ".webp?v=5"; }
+  function img(n) { return "img/" + lang + "/" + n + ".webp?v=6"; }
 
   /* Discoveries: the eight hours, the tasbih, pocket mode, the TV and the setup. */
   var ALL = ["m0", "m1", "m2", "m3", "m4", "m5", "m6", "m7", "tasbih", "pocket", "tv", "setup"];
@@ -35,7 +35,7 @@
   var CLIPS = "../guide/clip", V = "?v=4.0.0", LONG = [46, 39, 41, 27, 48, 42, 34, 30, 25, 36, 40, 32, 28, 33];
   var FILM = {
     moments: [[2, 0], [7, 13], [3, 20], [3, 0], [8, 9], [11, 29], [5, 0], [6, 0]],
-    want: [[3, 11], [1, 30], [1, 21], [4, 8], [9, 0], [5, 10], [6, 26], [6, 19], [5, 26], [7, 22], [8, 20], [2, 30], 0, [10, 11], [10, 28], [1, 37], [12, 0], [14, 0], [14, 21], [13, 0], [13, 17], [5, 37], [6, 34]],
+    want: [[3, 11], [1, 30], [1, 21], [4, 8], [9, 0], [5, 10], [6, 26], [6, 19], [5, 26], [7, 22], [8, 20], [2, 30], 0, [10, 11], [10, 28], [1, 37], [12, 0], [14, 0], [14, 21], [13, 0], [13, 17], [5, 37], [6, 34], 0, 0, 0, 0, 0],
     fix: [0, [3, 30], 0, 0, [4, 15], 0, 0]
   };
   var clip = 1, film = $("film"), player = $("player");
@@ -117,8 +117,17 @@
   ["pointerup", "pointercancel"].forEach(function (n) { orb.addEventListener(n, function () { orb.classList.remove("drag"); place(m / 7); }); });
 
   /* The tasbih */
-  function draw() {
-    $("num").textContent = count; $("arc").style.strokeDasharray = count + " 33";
+  var string = [], NS = "http://www.w3.org/2000/svg";
+  for (var b = 0; b < 33; b++) {
+    var g = document.createElementNS(NS, "g"), c = document.createElementNS(NS, "circle");
+    c.setAttribute("r", 13); g.appendChild(c); $("beads").appendChild(g); string.push(g);
+  }
+  function draw() { // as in the app: the waiting beads on the side where reading starts, the said ones on the other
+    $("num").textContent = count;
+    string.forEach(function (g, k) {
+      var u = k - count, x = (u >= 0 ? 62 + u * 29 : -62 + (u + 1) * 29) * (lang === "ar" ? 1 : -1);
+      g.setAttribute("class", u < 0 ? "said" : ""); g.style.transform = "translate(" + (180 + x) + "px," + (48 - 144 * x * x / 336400) + "px)";
+    });
     $("ring").setAttribute("aria-label", t.dhikr + ", " + t.count + " " + count + " / 33");
     $("tHint").textContent = count === 33 ? t.done33 : pocket ? t.swipeHint : t.tapHint;
   }
@@ -135,7 +144,7 @@
   $("ring").addEventListener("click", add); // in pocket mode only the keyboard reaches it
   $("mNormal").addEventListener("click", function () { mode(false); });
   $("mPocket").addEventListener("click", function () { mode(true); });
-  $("reset").addEventListener("click", function () { count = 0; draw(); });
+  $("reset").addEventListener("click", function () { if (count) count--; draw(); });
   var y0 = null;
   $("pad").addEventListener("pointerdown", function (e) {
     if (!pocket || e.target === $("reset")) return;

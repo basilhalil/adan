@@ -76,12 +76,14 @@ section:not(.day) { padding: clamp(56px, 9vw, 110px) max(20px, calc(50vw - 580px
 .beadpad { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 440px; border-radius: 24px; user-select: none; -webkit-user-select: none; text-align: center; }
 .beadpad.pocket { background: #000; touch-action: none; cursor: ns-resize; }
 .dhikr { font: 2.1rem/1.9 "Amiri Quran", serif; color: var(--gold); margin: 0; }
-.ring { position: relative; width: 250px; height: 250px; border: 0; border-radius: 50%; background: var(--pine); }
-.ring:active { transform: scale(.98); }
-.ring svg { position: absolute; inset: 0; transform: rotate(-90deg); fill: none; stroke: #ffffff26; stroke-width: 10; }
-#arc { stroke: var(--gold); stroke-dasharray: 0 33; transition: stroke-dasharray .2s; }
-.ring span { display: block; font: 600 4.6rem/1 var(--body); font-variant-numeric: tabular-nums; } .ring small { color: var(--gold); font-size: 1.2rem; }
-.pocket .ring { background: none; pointer-events: none; }
+.ring { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; min-height: 360px; padding: 0; border: 0; border-radius: 24px; background: none; overflow: hidden; touch-action: manipulation; }
+.ring svg { width: 100%; max-width: 480px; margin-top: 18px; overflow: visible; }
+.ring path { fill: none; stroke: #7fa892; stroke-width: 2; }
+.ring g { transition: transform .19s ease-out; }
+.ring circle { fill: var(--pine); stroke: #7fa892; stroke-width: 1.5; transition: fill .19s; } .ring .said circle { fill: var(--gold); stroke: none; }
+#num { font: 600 4.2rem/1.1 var(--body); font-variant-numeric: tabular-nums; } .ring small { color: var(--gold); font-size: 1.2rem; }
+.pocket .ring { pointer-events: none; } .pocket .ring svg { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .ring g, .ring circle { transition: none; } }
 
 .room { display: grid; gap: 26px; justify-items: center; margin-top: 26px; }
 .set { width: 100%; } .set img { width: 100%; border: 10px solid #0a0f0c; border-radius: 8px; background: var(--night); }
